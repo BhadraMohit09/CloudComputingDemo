@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalyan Polytechnic, Jamnagar | Darshil Education Foundation</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-dark: #092642;
+      --accent: #e07a16;
+      --accent-hover: #c5670c;
+      --bg-light: #f6f8fb;
+      --surface: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #5b6573;
+      --border: #dde3ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: var(--text-main);
+      background-color: var(--surface);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      font-size: 0.875rem;
+      padding: 0.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .top-bar span {
+      opacity: 0.92;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-apply {
+      background-color: var(--accent);
+      color: #ffffff !important;
+      padding: 0.55rem 1.15rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .btn-apply:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.7rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Notice Ticker */
+    .notice-bar {
+      background-color: #fff5eb;
+      border-bottom: 1px solid #f7d9ba;
+      padding: 0.55rem 5%;
+      font-size: 0.9rem;
+      color: #7c3c05;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 100%;
+    }
+
+    .notice-badge {
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(9, 38, 66, 0.95), rgba(15, 61, 104, 0.88));
+      color: #ffffff;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 0.8rem 1.65rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      padding: 0.72rem 1.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: #ffffff;
+      color: var(--primary);
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      max-width: 1140px;
+      margin: -2.5rem auto 0;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-grid {
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 61, 104, 0.1);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 1.6rem 1rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 0.5rem 1rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-number {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Section Base */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-alt {
+      background-color: var(--bg-light);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-subtitle {
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h3 {
+      font-size: 2rem;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* About & Message Desk */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .about-card h4 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .highlights-list li {
+      background: var(--bg-light);
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      border-left: 3px solid var(--accent);
+    }
+
+    .message-box {
+      background: linear-gradient(160deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .message-box h4 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #ffd1a1;
+    }
+
+    .message-box blockquote {
+      font-style: italic;
+      opacity: 0.94;
+      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    .message-meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    /* Courses Tabs & Grid */
+    .course-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.65rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 61, 104, 0.08);
+    }
+
+    .course-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      background-color: #e8f1fa;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    .course-card h4 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .course-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .hidden-tab {
+      display: none;
+    }
+
+    /* Placements Section */
+    .placement-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .tpo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.85rem;
+    }
+
+    .tpo-card h4 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tpo-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+    }
+
+    .training-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .training-pills span {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .tpo-contact {
+      background: #f0f5fb;
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+    }
+
+    .table-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 0.9rem 1rem;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+      background-color: #f8fafd;
+    }
+
+    /* Admissions & Governance */
+    .admission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .info-panel h4 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-list {
+      list-style: none;
+      counter-reset: step-counter;
+    }
+
+    .step-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 2.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .step-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .doc-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .doc-item {
+      border: 1px solid var(--border);
+      background: var(--bg-light);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Enquiry Form & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .form-feedback {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      background: #e6f6ec;
+      color: #14532d;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark);
+      color: #d1d9e6;
+      padding: 3.5rem 1.5rem 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    footer h5 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    footer p, footer li {
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 1.5rem auto 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #9aa7bd;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+      .about-grid,
+      .placement-layout,
+      .admission-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        padding: 1.25rem;
+        border-bottom: 1px solid var(--border);
+        align-items: flex-start;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .hero h2 {
+        font-size: 1.85rem;
+      }
+      .courses-grid,
+      .highlights-list,
+      .doc-links,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span>Managed by Darshil Education Foundation</span>
+      <span>AICTE Approved &bull; GTU Affiliated</span>
+    </div>
+    <div class="top-bar-right">
+      <span>Phone: +91 95580 00112</span>
+      <span>Email: info@kalyanpolytechnic.edu.in</span>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <div class="brand-emblem">KP</div>
+        <div class="brand-text">
+          <h1>Kalyan Polytechnic</h1>
+          <p>Darshil Education Foundation &bull; Jamnagar</p>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#placements">Placement</a></li>
+        <li><a href="#admissions">Admission &amp; EOA</a></li>
+        <li><a href="#contact" class="btn-apply">Enquire Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Announcement Strip -->
+  <div class="notice-bar">
+    <span class="notice-badge">Updates</span>
+    <span>Admissions Open for Diploma Engineering &amp; B.Voc Programmes &bull; EOA Reports (2024-25 &amp; 2025-26) and Mandatory Disclosure available under Governance.</span>
+  </div>
+
+  <!-- Hero Banner -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-tag">Empowering Technical &amp; Vocational Excellence Since 2014</div>
+      <h2>Build Your Engineering &amp; Career Foundation at Kalyan Polytechnic</h2>
+      <p>Located on Aliyabada Road near Jambuda Chokdi in Jamnagar, offering AICTE-approved Diploma Engineering and industry-aligned B.Voc degree programmes affiliated with Gujarat Technological University (GTU).</p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn-primary">Explore Courses</a>
+        <a href="#contact" class="btn-outline">Admission Enquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights Strip -->
+  <div class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">2014</span>
+        <span class="stat-label">Year Established</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">11+</span>
+        <span class="stat-label">Diploma &amp; B.Voc Courses</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">50+</span>
+        <span class="stat-label">Recruiting Companies</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">4.0 LPA</span>
+        <span class="stat-label">Highest Package Offered</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About & Message Desk -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">About Institute</span>
+        <h3>Darshil Education Foundation's Kalyan Polytechnic</h3>
+        <p>Committed to practical engineering education, skill development, and holistic student growth in Saurashtra.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h4>Institute Profile</h4>
+          <p>Darshil Education Foundation's Group of Institutions (DEF) was incepted as a major organ of Darshil Education Foundation in 2014 under AICTE approval and affiliation with Gujarat Technological University (GTU), Ahmedabad.</p>
+          <p>Situated in a serene academic environment at Village Sekhpat, Aliyabada Road, Jamnagar, the institute blends modern laboratory infrastructure, workshop training, and industry exposure to prepare students for technical careers and higher studies.</p>
+          <ul class="highlights-list">
+            <li>AICTE Approved Institute</li>
+            <li>GTU Ahmedabad Affiliated</li>
+            <li>Modern Labs &amp; Workshops</li>
+            <li>Dedicated Placement Cell</li>
+            <li>Campus Bus &amp; Hostel Facility</li>
+            <li>Skill-Oriented B.Voc Tracks</li>
+          </ul>
+        </div>
+
+        <div class="message-box">
+          <h4>From the Message Desk</h4>
+          <blockquote>"It's my pleasure to welcome you to Kalyan Polytechnic College, Jamnagar. Our mission is to nurture technically sound, disciplined, and innovative professionals equipped to meet real-world industrial challenges."</blockquote>
+          <div class="message-meta">
+            <strong>Kalyan Polytechnic Leadership</strong><br />
+            Darshil Education Foundation, Jamnagar
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="section-alt" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Academic Programmes</span>
+        <h3>Courses Offered</h3>
+        <p>Choose between 3-year AICTE-approved Diploma Engineering programmes and career-focused Bachelor of Vocation (B.Voc) courses.</p>
+      </div>
+
+      <div class="course-tabs">
+        <button class="tab-btn active" data-target="diploma-courses">Diploma Engineering (After 10th)</button>
+        <button class="tab-btn" data-target="bvoc-courses">B.Voc Programmes (After 12th)</button>
+      </div>
+
+      <!-- Diploma Engineering Grid -->
+      <div class="courses-grid" id="diploma-courses">
+        <div class="course-card">
+          <div>
+            <span class="course-badge">Diploma Engineering</span>
+            <h4>Computer Science &amp; Engineering</h4>
+            <p>Software development, database management, networking, web technologies, and programming fundamentals.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Intake: 90 Seats</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">Diploma Engineering</span>
+            <h4>Information &amp; Communication Technology</h4>
+            <p>Modern communication systems, cloud computing, cybersecurity basics, and embedded network applications.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Intake: 30 Seats</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">Diploma Engineering</span>
+            <h4>Mechanical Engineering</h4>
+            <p>Manufacturing processes, CAD/CAM design, thermal engineering, fluid mechanics, and industrial maintenance.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Intake: 60 Seats</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">Diploma Engineering</span>
+            <h4>Electrical Engineering</h4>
+            <p>Power systems, electrical machines, industrial automation, PLC control, and renewable energy systems.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Intake: 60 Seats</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">Diploma Engineering</span>
+            <h4>Civil Engineering</h4>
+            <p>Structural analysis, surveying, construction technology, concrete design, and transportation engineering.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Intake: 30 Seats</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">Diploma Engineering</span>
+            <h4>Chemical Engineering</h4>
+            <p>Process engineering, unit operations, industrial safety, petrochemicals, and plant instrumentation.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Intake: 60 Seats</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- B.Voc Grid -->
+      <div class="courses-grid hidden-tab" id="bvoc-courses">
+        <div class="course-card">
+          <div>
+            <span class="course-badge">B.Voc Degree</span>
+            <h4>Information Technology</h4>
+            <p>Practical software engineering, full-stack web tools, IT infrastructure support, and enterprise applications.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Skill-Based UG</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">B.Voc Degree</span>
+            <h4>Production Technology</h4>
+            <p>Shop-floor operations, quality assurance, lean manufacturing, and modern production planning.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Skill-Based UG</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">B.Voc Degree</span>
+            <h4>Banking, Financial Services &amp; Insurance</h4>
+            <p>Retail banking operations, financial markets, risk management, and insurance advisory practices.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Skill-Based UG</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">B.Voc Degree</span>
+            <h4>Sales &amp; Marketing Management</h4>
+            <p>Brand strategy, digital outreach, B2B/B2C sales operations, and customer relationship management.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Skill-Based UG</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div>
+            <span class="course-badge">B.Voc Degree</span>
+            <h4>Practical Accounting, Tax &amp; Tally</h4>
+            <p>GST compliance, corporate accounting, computerized bookkeeping with Tally, and taxation workflows.</p>
+          </div>
+          <div class="course-meta">
+            <span>Duration: 3 Years</span>
+            <span>Skill-Based UG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training & Placement Section -->
+  <section id="placements">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Career &amp; Industry Connect</span>
+        <h3>Placement @ Kalyan Polytechnic</h3>
+        <p>Established in 2018, our Training &amp; Placement Cell bridges academic learning with corporate recruitment.</p>
+      </div>
+
+      <div class="placement-layout">
+        <div class="tpo-card">
+          <h4>360-Degree Student Training</h4>
+          <p>Beyond campus recruitment drives with reputed organizations such as Asahi Glass India, Philips, Voltas, and Adani Group, DEF runs year-round training programmes in:</p>
+          <div class="training-pills">
+            <span>Aptitude Training</span>
+            <span>Computational Skills</span>
+            <span>Organisational Behaviour</span>
+            <span>Domain Knowledge</span>
+          </div>
+          <div class="tpo-contact">
+            <strong>Training &amp; Placement Officer In-charge:</strong><br />
+            Mr. Anand Joshi<br />
+            Email: tpokalyan@kalyanpolytechnic.edu.in<br />
+            Mobile: +91 70431 20001
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Department</th>
+                <th>Companies Visited</th>
+                <th>Students Placed</th>
+                <th>Lowest Package</th>
+                <th>Highest Package</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mechanical Engineering</td>
+                <td>More than 50</td>
+                <td>More than 25</td>
+                <td>1.80 LPA</td>
+                <td>3.20 LPA</td>
+              </tr>
+              <tr>
+                <td>Electrical Engineering</td>
+                <td>More than 20</td>
+                <td>More than 20</td>
+                <td>1.00 LPA</td>
+                <td>1.70 LPA</td>
+              </tr>
+              <tr>
+                <td>Chemical Engineering</td>
+                <td>More than 05</td>
+                <td>More than 15</td>
+                <td>2.30 LPA</td>
+                <td>4.00 LPA</td>
+              </tr>
+              <tr>
+                <td>Computer Engineering</td>
+                <td>More than 10</td>
+                <td>More than 10</td>
+                <td>1.20 LPA</td>
+                <td>2.50 LPA</td>
+              </tr>
+              <tr>
+                <td>Civil Engineering</td>
+                <td>More than 05</td>
+                <td>More than 05</td>
+                <td>1.20 LPA</td>
+                <td>2.10 LPA</td>
+              </tr>
+              <tr>
+                <td>Overall Institute</td>
+                <td>More than 50</td>
+                <td>More than 75</td>
+                <td>1.00 LPA</td>
+                <td>4.00 LPA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions & Governance -->
+  <section class="section-alt" id="admissions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Admissions &amp; Disclosures</span>
+        <h3>Admission Process &amp; Mandatory Documents</h3>
+        <p>Transparent merit-based admission guidelines and regulatory disclosures for students and parents.</p>
+      </div>
+
+      <div class="admission-grid">
+        <div class="info-panel">
+          <h4>Diploma &amp; UG Admission Steps</h4>
+          <ol class="step-list">
+            <li><strong>Check Eligibility:</strong> Pass Class 10th from a recognized board (minimum 35% marks) for Diploma Engineering, or Class 12th for B.Voc programmes.</li>
+            <li><strong>Register Online:</strong> Apply through ACPDC Gujarat Diploma Admission Portal or register directly at the Kalyan Polytechnic admission desk.</li>
+            <li><strong>Merit &amp; Counselling:</strong> Seat allotment is conducted based on academic merit and course preference.</li>
+            <li><strong>Document Verification &amp; Fee Payment:</strong> Submit original mark sheets, school leaving certificate, and complete fee payment to confirm enrollment.</li>
+          </ol>
+        </div>
+
+        <div class="info-panel">
+          <h4>Approvals &amp; Regulatory Disclosures</h4>
+          <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1rem;">Kalyan Polytechnic maintains full compliance with AICTE, GTU, and Knowledge Consortium of Gujarat (KCG) norms.</p>
+          <div class="doc-links">
+            <div class="doc-item"><span>AICTE Letter of Approval</span><span>Verified</span></div>
+            <div class="doc-item"><span>EOA Report 2024-2025</span><span>Available</span></div>
+            <div class="doc-item"><span>EOA Report 2025-2026</span><span>Available</span></div>
+            <div class="doc-item"><span>Mandatory Disclosure</span><span>Published</span></div>
+            <div class="doc-item"><span>Fee Structure (FRC)</span><span>Published</span></div>
+            <div class="doc-item"><span>KCG Letter &amp; Committees</span><span>Active</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Enquiry -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Get In Touch</span>
+        <h3>Campus Address &amp; Admission Enquiry</h3>
+        <p>Reach out to our admission counsellors or visit our campus on Aliyabada Road, Jamnagar.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="about-card">
+          <h4>Campus Contact Details</h4>
+          <p><strong>Address:</strong><br />Kalyan Polytechnic (Darshil Education Foundation),<br />Aliyabada Road, Jambuda Chokdi, Village: Sekhpat,<br />Taluka &amp; District: Jamnagar - 361120, Gujarat, India.</p>
+          <p><strong>Admission Helpline:</strong><br />+91 95580 00112 / +91 97267 71771</p>
+          <p><strong>Placement Cell:</strong><br />+91 70431 20001 (tpokalyan@kalyanpolytechnic.edu.in)</p>
+          <p><strong>General Enquiries:</strong><br />info@kalyanpolytechnic.edu.in</p>
+          <p><strong>Working Hours:</strong><br />Monday – Saturday: 10:00 AM to 6:00 PM</p>
+        </div>
+
+        <div class="form-card">
+          <h4>Quick Admission Enquiry</h4>
+          <form id="enquiryForm">
+            <div class="form-group">
+              <label for="studentName">Student Full Name</label>
+              <input type="text" id="studentName" required placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Mobile Number</label>
+              <input type="tel" id="phone" required placeholder="Enter 10-digit mobile number" />
+            </div>
+            <div class="form-group">
+              <label for="courseSelect">Select Programme</label>
+              <select id="courseSelect" required>
+                <option value="">-- Choose Course --</option>
+                <option value="Diploma Computer Science & Engineering">Diploma - Computer Science &amp; Engineering</option>
+                <option value="Diploma ICT">Diploma - Information &amp; Communication Technology</option>
+                <option value="Diploma Mechanical Engineering">Diploma - Mechanical Engineering</option>
+                <option value="Diploma Electrical Engineering">Diploma - Electrical Engineering</option>
+                <option value="Diploma Civil Engineering">Diploma - Civil Engineering</option>
+                <option value="Diploma Chemical Engineering">Diploma - Chemical Engineering</option>
+                <option value="B.Voc Information Technology">B.Voc - Information Technology</option>
+                <option value="B.Voc Production Technology">B.Voc - Production Technology</option>
+                <option value="B.Voc BFSI">B.Voc - Banking, Financial Services &amp; Insurance</option>
+                <option value="B.Voc Sales & Marketing">B.Voc - Sales &amp; Marketing Management</option>
+                <option value="B.Voc Practical Accounting & Tally">B.Voc - Practical Accounting, Tax &amp; Tally</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Query / Message</label>
+              <textarea id="message" rows="3" placeholder="Ask about fees, hostel, transport, or eligibility..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Enquiry</button>
+            <div class="form-feedback" id="formFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h5>Kalyan Polytechnic</h5>
+        <p>Managed by Darshil Education Foundation (A Non-Profit Organisation). Approved by AICTE, New Delhi and affiliated with Gujarat Technological University (GTU), Ahmedabad.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Institute</a></li>
+          <li><a href="#courses">Courses Offered</a></li>
+          <li><a href="#placements">Training &amp; Placement</a></li>
+          <li><a href="#admissions">Admission &amp; EOA</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Diploma Branches</h5>
+        <ul>
+          <li><a href="#courses">Computer Science &amp; Engg.</a></li>
+          <li><a href="#courses">ICT Engineering</a></li>
+          <li><a href="#courses">Mechanical Engineering</a></li>
+          <li><a href="#courses">Electrical Engineering</a></li>
+          <li><a href="#courses">Civil &amp; Chemical Engg.</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact Us</h5>
+        <p>Aliyabada Road, Jambuda Chokdi, Village: Sekhpat, Jamnagar - 361120, Gujarat</p>
+        <p>Phone: +91 95580 00112<br />Email: info@kalyanpolytechnic.edu.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Kalyan Polytechnic, Jamnagar &bull; Darshil Education Foundation. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Course Category Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const diplomaGrid = document.getElementById("diploma-courses");
+    const bvocGrid = document.getElementById("bvoc-courses");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const target = btn.getAttribute("data-target");
+        if (target === "diploma-courses") {
+          diplomaGrid.classList.remove("hidden-tab");
+          bvocGrid.classList.add("hidden-tab");
+        } else {
+          bvocGrid.classList.remove("hidden-tab");
+          diplomaGrid.classList.add("hidden-tab");
+        }
+      });
+    });
+
+    // Interactive Enquiry Form Feedback
+    const enquiryForm = document.getElementById("enquiryForm");
+    const formFeedback = document.getElementById("formFeedback");
+
+    enquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const course = document.getElementById("courseSelect").value;
+      formFeedback.style.display = "block";
+      formFeedback.textContent = `Thank you, ${name}! Your enquiry for ${course} has been recorded. Our admission team at +91 95580 00112 will contact you shortly.`;
+      enquiryForm.reset();
+    });
+  </script>
+</body>
+</html>
